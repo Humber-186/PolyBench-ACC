@@ -1,4 +1,9 @@
+NVCC ?= nvcc
+NVCCFLAGS ?= -O3
+CPPFLAGS ?=
+LDFLAGS ?=
+
 all:
-	nvcc -O3 ${CUFILES} -I${PATH_TO_UTILS} -o ${EXECUTABLE} 
+	$(NVCC) $(NVCCFLAGS) $(CPPFLAGS) ${CUFILES} -I${PATH_TO_UTILS} -o ${EXECUTABLE} $(LDFLAGS)
 clean:
 	rm -f *~ *.exe
