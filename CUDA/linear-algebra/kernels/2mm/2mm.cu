@@ -131,7 +131,7 @@ __global__ void mm2_kernel2(int ni, int nj, int nk, int nl, DATA_TYPE alpha, DAT
 		int k;
 		for (k = 0; k < _PB_NJ; k++)
 		{
-			D[i * NL + j] += tmp[i * NJ + k] * C[k * NL + j];
+			D[i * NL + j] += tmp[i * NJ + k] * C[j * NJ + k];
 		}
 	}
 }
@@ -168,7 +168,7 @@ void mm2_cpu(int ni, int nj, int nk, int nl,
 			D[i][j] *= beta;
 			for (k = 0; k < _PB_NJ; ++k)
 			{
-				D[i][j] += tmp[i][k] * C[k][j];
+				D[i][j] += tmp[i][k] * C[j][k];
 			}
 		}
 	}

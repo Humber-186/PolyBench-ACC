@@ -184,13 +184,13 @@ void covarianceCuda(int m, int n, DATA_TYPE POLYBENCH_2D(data,M,N,m,n), DATA_TYP
 	cudaMemcpy(mean_gpu, mean, sizeof(DATA_TYPE) * M, cudaMemcpyHostToDevice);
 	
 	dim3 block1(DIM_THREAD_BLOCK_KERNEL_1_X, DIM_THREAD_BLOCK_KERNEL_1_Y);
-	dim3 grid1((size_t)(ceil((float)M) / ((float)DIM_THREAD_BLOCK_KERNEL_1_X)), 1);
+	dim3 grid1((size_t)ceil((float)M / (float)DIM_THREAD_BLOCK_KERNEL_1_X), 1);
 	
 	dim3 block2(DIM_THREAD_BLOCK_KERNEL_2_X, DIM_THREAD_BLOCK_KERNEL_2_Y);
-	dim3 grid2((size_t)(ceil((float)M) / ((float)DIM_THREAD_BLOCK_KERNEL_2_X)), (size_t)(ceil((float)N) / ((float)DIM_THREAD_BLOCK_KERNEL_2_X)));
+	dim3 grid2((size_t)ceil((float)M / (float)DIM_THREAD_BLOCK_KERNEL_2_X), (size_t)ceil((float)N / (float)DIM_THREAD_BLOCK_KERNEL_2_Y));
 	
 	dim3 block3(DIM_THREAD_BLOCK_KERNEL_3_X, DIM_THREAD_BLOCK_KERNEL_3_Y);
-	dim3 grid3((size_t)(ceil((float)M) / ((float)DIM_THREAD_BLOCK_KERNEL_3_X)), 1);
+	dim3 grid3((size_t)ceil((float)M / (float)DIM_THREAD_BLOCK_KERNEL_3_X), 1);
 	
 	/* Start timer. */
   	polybench_start_instruments;

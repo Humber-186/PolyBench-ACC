@@ -51,7 +51,7 @@ void kernel_doitgenCpu(int nr, int nq, int np,
 				for (s = 0; s < _PB_NP; s++)
 					sum[r][q][p] = sum[r][q][p] + A[r][q][s] * C4[s][p];
 			}
-			for (p = 0; p < _PB_NR; p++)
+			for (p = 0; p < _PB_NP; p++)
 				A[r][q][p] = sum[r][q][p];
 		}
 	}
@@ -156,7 +156,7 @@ void doitgenCuda(int nr, int nq, int np,
 	cudaMemcpy(sumGpu, sum_outputFromGpu, nr * nq * np * sizeof(DATA_TYPE), cudaMemcpyHostToDevice);
 
 	dim3 block(DIM_THREAD_BLOCK_X, DIM_THREAD_BLOCK_Y);
-	dim3 grid((unsigned int)ceil( ((float)np) / ((float)block.x) ), (unsigned int)ceil( ((float)nr) / ((float)block.y) ));
+	dim3 grid((unsigned int)ceil((float)np / (float)block.x), (unsigned int)ceil((float)nq / (float)block.y));
 
 	/* Start timer. */
 	polybench_start_instruments;	

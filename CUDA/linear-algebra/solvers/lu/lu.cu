@@ -133,7 +133,7 @@ void luCuda(int n, DATA_TYPE POLYBENCH_2D(A,N,N,n,n), DATA_TYPE POLYBENCH_2D(A_o
 	/* Start timer. */
   	polybench_start_instruments;
 
-	for (int k = 0; k < N; k++)
+	for (int k = 0; k < N - 1; k++)
 	{
 		grid1.x = (unsigned int)(ceil((float)(N - (k + 1)) / ((float)block1.x)));
 		lu_kernel1<<<grid1, block1>>>(n, AGpu, k);
