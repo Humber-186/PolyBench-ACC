@@ -11,6 +11,17 @@
 #ifndef FDTD2D_CUH
 # define FDTD2D_CUH
 
+/* GPIDL test runners pass dimensions with prefixed macros to avoid polluting CUDA headers. */
+# if defined(GPIDL_TMAX) && !defined(TMAX)
+#  define TMAX GPIDL_TMAX
+# endif
+# if defined(GPIDL_NX) && !defined(NX)
+#  define NX GPIDL_NX
+# endif
+# if defined(GPIDL_NY) && !defined(NY)
+#  define NY GPIDL_NY
+# endif
+
 /* Default to STANDARD_DATASET. */
 # if !defined(MINI_DATASET) && !defined(SMALL_DATASET) && !defined(LARGE_DATASET) && !defined(EXTRALARGE_DATASET)
 #  define STANDARD_DATASET
